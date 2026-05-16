@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Karuna Music</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0b0b15;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.5);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    nav h1{
+      font-size:2rem;
+      font-weight:700;
+      background:linear-gradient(to right,#ff4ecd,#7f5cff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#ff4ecd;
+    }
+
+    /* HERO */
+
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:0 20px;
+    }
+
+    .hero-content h2{
+      font-size:5rem;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+      color:#ddd;
+      font-size:1.1rem;
+    }
+
+    .hero-content button{
+      margin-top:30px;
+      padding:15px 35px;
+      border:none;
+      border-radius:40px;
+      background:linear-gradient(to right,#ff4ecd,#7f5cff);
+      color:white;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .hero-content button:hover{
+      transform:scale(1.08);
+    }
+
+    /* GENERAL */
+
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#bbb;
+    }
+
+    /* ALBUMS */
+
+    .album-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .album-card{
+      background:#141428;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.4s;
+      box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .album-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .album-card img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+    }
+
+    .album-content{
+      padding:25px;
+    }
+
+    .album-content h3{
+      margin-bottom:10px;
+    }
+
+    .album-content p{
+      color:#bbb;
+      line-height:1.7;
+    }
+
+    /* AUDIO PLAYER */
+
+    .player{
+      background:linear-gradient(135deg,#ff4ecd,#7f5cff);
+      padding:50px;
+      border-radius:25px;
+      text-align:center;
+    }
+
+    .player h3{
+      margin-bottom:25px;
+      font-size:2rem;
+    }
+
+    audio{
+      width:100%;
+      max-width:600px;
+    }
+
+    /* CONCERTS */
+
+    .concert-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .concert-card{
+      background:#141428;
+      padding:30px;
+      border-radius:20px;
+      transition:0.4s;
+    }
+
+    .concert-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .concert-card h3{
+      color:#ff4ecd;
+      margin-bottom:12px;
+    }
+
+    .concert-card p{
+      color:#bbb;
+      line-height:1.7;
+    }
+
+    /* SUBSCRIPTION */
+
+    .subscribe{
+      text-align:center;
+      background:linear-gradient(135deg,#1d1d40,#2c2c54);
+      padding:60px;
+      border-radius:25px;
+    }
+
+    .subscribe h2{
+      margin-bottom:20px;
+      font-size:3rem;
+    }
+
+    .subscribe p{
+      color:#ccc;
+      margin-bottom:30px;
+    }
+
+    .subscribe input{
+      width:100%;
+      max-width:450px;
+      padding:15px;
+      border:none;
+      border-radius:30px;
+      outline:none;
+      margin-bottom:20px;
+      font-size:1rem;
+    }
+
+    .subscribe button{
+      padding:14px 35px;
+      border:none;
+      border-radius:30px;
+      background:linear-gradient(to right,#ff4ecd,#7f5cff);
+      color:white;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .subscribe button:hover{
+      transform:scale(1.05);
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:black;
+      color:#888;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      nav ul{
+        display:none;
+      }
+
+      .hero-content h2{
+        font-size:3rem;
+      }
+
+      .section-title h2{
+        font-size:2.2rem;
+      }
+
+      .subscribe h2{
+        font-size:2.2rem;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <h1>Karuna Music</h1>
+
+    <ul>
+      <li><a href="#albums">Albums</a></li>
+      <li><a href="#player">Music</a></li>
+      <li><a href="#concerts">Concerts</a></li>
+      <li><a href="#subscribe">Subscribe</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h2>Karuna Music</h2>
+
+      <p>
+        Feel the rhythm, enjoy live concerts,
+        discover amazing albums and become part
+        of the Karuna Music fan community.
+      </p>
+
+      <button>Explore Music</button>
+
+    </div>
+
+  </section>
+
+  <!-- ALBUM SHOWCASE -->
+
+  <section id="albums">
+
+    <div class="section-title">
+
+      <h2>Latest Albums</h2>
+
+      <p>Top trending music albums from Karuna Music</p>
+
+    </div>
+
+    <div class="album-grid">
+
+      <div class="album-card">
+
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f">
+
+        <div class="album-content">
+
+          <h3>Midnight Echoes</h3>
+
+          <p>
+            A soulful mix of electronic beats and emotional melodies.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="album-card">
+
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d">
+
+        <div class="album-content">
+
+          <h3>Dream Waves</h3>
+
+          <p>
+            Relaxing chill-hop tracks with modern cinematic vibes.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="album-card">
+
+        <img src="https://images.unsplash.com/photo-1501612780327-45045538702b">
+
+        <div class="album-content">
+
+          <h3>Rhythm Storm</h3>
+
+          <p>
+            High-energy EDM and festival beats for music lovers.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- AUDIO PLAYER -->
+
+  <section id="player">
+
+    <div class="section-title">
+
+      <h2>Music Player</h2>
+
+      <p>Listen to featured tracks</p>
+
+    </div>
+
+    <div class="player">
+
+      <h3>Now Playing - Midnight Echoes</h3>
+
+      <audio controls>
+
+        <source src="sample.mp3" type="audio/mpeg">
+
+      </audio>
+
+    </div>
+
+  </section>
+
+  <!-- CONCERT SCHEDULE -->
+
+  <section id="concerts">
+
+    <div class="section-title">
+
+      <h2>Concert Schedule</h2>
+
+      <p>Upcoming live performances and events</p>
+
+    </div>
+
+    <div class="concert-grid">
+
+      <div class="concert-card">
+
+        <h3>Hyderabad Music Fest</h3>
+
+        <p>
+          📍 Hyderabad Stadium <br>
+          📅 June 18, 2026 <br>
+          🎵 Live EDM & Pop Night
+        </p>
+
+      </div>
+
+      <div class="concert-card">
+
+        <h3>Bangalore Live Arena</h3>
+
+        <p>
+          📍 Bangalore Arena <br>
+          📅 July 02, 2026 <br>
+          🎵 Acoustic & Indie Music
+        </p>
+
+      </div>
+
+      <div class="concert-card">
+
+        <h3>Mumbai Night Beats</h3>
+
+        <p>
+          📍 Mumbai Dome <br>
+          📅 July 15, 2026 <br>
+          🎵 DJ Festival & Live Performances
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FAN SUBSCRIPTION -->
+
+  <section id="subscribe">
+
+    <div class="subscribe">
+
+      <h2>Join The Fan Club</h2>
+
+      <p>
+        Subscribe to get concert updates,
+        album releases, exclusive content and fan rewards.
+      </p>
+
+      <input type="email" placeholder="Enter your email">
+
+      <br>
+
+      <button>Subscribe Now</button>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 Karuna Music. All Rights Reserved.
+
+  </footer>
+
+</body>
+</html>

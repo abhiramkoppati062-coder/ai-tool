@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Karuna Products - Tech Gadgets Store</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0d1117;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 8%;
+      background:rgba(0,0,0,0.5);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      z-index:1000;
+    }
+
+    nav h1{
+      font-size:2rem;
+      font-weight:700;
+      background:linear-gradient(to right,#00c6ff,#0072ff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#00c6ff;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:120px 8%;
+      background:linear-gradient(135deg,#141e30,#243b55,#0072ff);
+      background-size:400% 400%;
+      animation:gradient 10s infinite alternate;
+    }
+
+    @keyframes gradient{
+      0%{background-position:left;}
+      100%{background-position:right;}
+    }
+
+    .hero-content h2{
+      font-size:4.5rem;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      max-width:750px;
+      margin:auto;
+      line-height:1.8;
+      color:#ddd;
+      font-size:1.1rem;
+    }
+
+    .hero-content button{
+      margin-top:30px;
+      padding:15px 35px;
+      border:none;
+      border-radius:40px;
+      background:white;
+      color:black;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+    }
+
+    .hero-content button:hover{
+      transform:scale(1.1);
+    }
+
+    /* GENERAL */
+
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:3rem;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#aaa;
+    }
+
+    /* PRODUCTS */
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .product-card{
+      background:#161b22;
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.4s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 10px 30px rgba(0,114,255,0.4);
+    }
+
+    .product-card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .product-info{
+      padding:25px;
+    }
+
+    .product-info h3{
+      margin-bottom:10px;
+    }
+
+    .price{
+      color:#00c6ff;
+      font-size:1.3rem;
+      font-weight:600;
+      margin:15px 0;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:12px 25px;
+      background:linear-gradient(to right,#00c6ff,#0072ff);
+      color:white;
+      text-decoration:none;
+      border-radius:30px;
+      transition:0.4s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* FLASH SALE */
+
+    .flash-sale{
+      background:linear-gradient(135deg,#ff512f,#dd2476);
+      border-radius:30px;
+      text-align:center;
+      padding:60px;
+    }
+
+    .timer{
+      display:flex;
+      justify-content:center;
+      gap:25px;
+      flex-wrap:wrap;
+      margin-top:35px;
+    }
+
+    .time-box{
+      background:rgba(255,255,255,0.15);
+      padding:25px;
+      border-radius:20px;
+      min-width:120px;
+    }
+
+    .time-box h3{
+      font-size:2.5rem;
+    }
+
+    /* COMPARISON */
+
+    .comparison{
+      overflow-x:auto;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:#161b22;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    th,td{
+      padding:20px;
+      text-align:center;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    th{
+      background:#0072ff;
+    }
+
+    tr:hover{
+      background:rgba(255,255,255,0.03);
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:black;
+      text-align:center;
+      padding:30px;
+      color:#777;
+    }
+
+    @media(max-width:768px){
+
+      .hero-content h2{
+        font-size:3rem;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <h1>Karuna Products</h1>
+
+    <ul>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#sale">Flash Sale</a></li>
+      <li><a href="#compare">Compare</a></li>
+      <li><a href="#products">Products</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h2>Future Tech Gadgets</h2>
+
+      <p>
+        Discover smartphones, laptops, smart watches,
+        gaming accessories and futuristic gadgets at Karuna Products.
+      </p>
+
+      <button>Explore Store</button>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+
+  <section id="featured">
+
+    <div class="section-title">
+
+      <h2>Featured Products</h2>
+
+      <p>Top trending gadgets in India</p>
+
+    </div>
+
+    <div class="products">
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+        <div class="product-info">
+          <h3>iPhone 15 Pro</h3>
+          <p>Advanced camera and ultra-fast A17 processor.</p>
+          <div class="price">₹1,29,999</div>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8">
+        <div class="product-info">
+          <h3>Gaming Laptop RTX</h3>
+          <p>High performance gaming laptop with RTX graphics.</p>
+          <div class="price">₹1,75,000</div>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+        <div class="product-info">
+          <h3>Wireless Headphones</h3>
+          <p>Premium sound with active noise cancellation.</p>
+          <div class="price">₹24,999</div>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef">
+        <div class="product-info">
+          <h3>Smart Watch</h3>
+          <p>Track fitness, heart rate and notifications.</p>
+          <div class="price">₹18,999</div>
+          <a href="#" class="btn">Buy Now</a>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FLASH SALE -->
+
+  <section id="sale">
+
+    <div class="flash-sale">
+
+      <h2>⚡ Flash Sale Ends In</h2>
+
+      <div class="timer">
+
+        <div class="time-box">
+          <h3 id="days">00</h3>
+          <p>Days</p>
+        </div>
+
+        <div class="time-box">
+          <h3 id="hours">00</h3>
+          <p>Hours</p>
+        </div>
+
+        <div class="time-box">
+          <h3 id="minutes">00</h3>
+          <p>Minutes</p>
+        </div>
+
+        <div class="time-box">
+          <h3 id="seconds">00</h3>
+          <p>Seconds</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCT COMPARISON -->
+
+  <section id="compare">
+
+    <div class="section-title">
+
+      <h2>Product Comparison</h2>
+
+      <p>Compare premium tech gadgets</p>
+
+    </div>
+
+    <div class="comparison">
+
+      <table>
+
+        <tr>
+          <th>Features</th>
+          <th>iPhone 15 Pro</th>
+          <th>Gaming Laptop</th>
+          <th>Smart Watch</th>
+        </tr>
+
+        <tr>
+          <td>Battery</td>
+          <td>4500mAh</td>
+          <td>8 Hours</td>
+          <td>2 Days</td>
+        </tr>
+
+        <tr>
+          <td>Performance</td>
+          <td>A17 Pro</td>
+          <td>Intel i9 RTX 4080</td>
+          <td>Snapdragon Wear</td>
+        </tr>
+
+        <tr>
+          <td>Display</td>
+          <td>120Hz OLED</td>
+          <td>240Hz QHD</td>
+          <td>AMOLED</td>
+        </tr>
+
+        <tr>
+          <td>Price</td>
+          <td>₹1,29,999</td>
+          <td>₹1,75,000</td>
+          <td>₹18,999</td>
+        </tr>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- MORE PRODUCTS -->
+
+  <section id="products">
+
+    <div class="section-title">
+
+      <h2>Latest Products</h2>
+
+      <p>More gadgets from Karuna Products</p>
+
+    </div>
+
+    <div class="products">
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505">
+        <div class="product-info">
+          <h3>Mechanical Keyboard</h3>
+          <p>RGB gaming keyboard with premium switches.</p>
+          <div class="price">₹9,499</div>
+          <a href="#" class="btn">View Product</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+        <div class="product-info">
+          <h3>Ultra HD Monitor</h3>
+          <p>4K monitor for gaming and editing.</p>
+          <div class="price">₹49,999</div>
+          <a href="#" class="btn">View Product</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90">
+        <div class="product-info">
+          <h3>Bluetooth Speaker</h3>
+          <p>Portable speaker with deep bass sound.</p>
+          <div class="price">₹6,999</div>
+          <a href="#" class="btn">View Product</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+        <div class="product-info">
+          <h3>Fitness Band</h3>
+          <p>Smart fitness tracking with AMOLED display.</p>
+          <div class="price">₹4,999</div>
+          <a href="#" class="btn">View Product</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1593642634524-b40b5baae6bb">
+        <div class="product-info">
+          <h3>Tablet Pro</h3>
+          <p>Powerful tablet for productivity and entertainment.</p>
+          <div class="price">₹59,999</div>
+          <a href="#" class="btn">View Product</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1588508065123-287b28e013da">
+        <div class="product-info">
+          <h3>Gaming Mouse</h3>
+          <p>High precision wireless gaming mouse.</p>
+          <div class="price">₹3,999</div>
+          <a href="#" class="btn">View Product</a>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 Karuna Products. All Rights Reserved.
+
+  </footer>
+
+  <!-- FLASH SALE TIMER -->
+
+  <script>
+
+    const endDate = new Date().getTime() + (2 * 24 * 60 * 60 * 1000);
+
+    const timer = setInterval(function(){
+
+      const now = new Date().getTime();
+
+      const distance = endDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerHTML = days;
+      document.getElementById("hours").innerHTML = hours;
+      document.getElementById("minutes").innerHTML = minutes;
+      document.getElementById("seconds").innerHTML = seconds;
+
+      if(distance < 0){
+        clearInterval(timer);
+      }
+
+    },1000);
+
+  </script>
+
+</body>
+</html>
